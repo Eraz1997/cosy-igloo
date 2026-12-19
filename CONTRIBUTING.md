@@ -4,7 +4,8 @@
 
 - `.github` contains CI workflows to build Cosy Igloo
 - `backend` contains the code of the REST API backend, written in Rust
-- `web` contains the code of the web app, written in TypeScript using SolidJS and Park UI
+- `firmware` contains the code of the the microcontroller firmware, written in Rust using `esp-hal`
+- `web` contains the code of the web app, written in TypeScript using SolidJS
 
 ## Setup 🪛
 

@@ -1,23 +1,23 @@
 ## Dependencies
 
 [tools]
-rust = { version = "latest", components = ["rustfmt", "clippy"] }
+rust = { version = "nightly", components = ["rustfmt", "clippy", "rust-src"], targets = "riscv32imc-unknown-none-elf" }
 node = "latest"
 pnpm = "latest"
 
 ## Global Tasks
 
 [tasks."setup"]
-run = { tasks = [ "backend:setup", "web:setup" ] }
+run = { tasks = [ "backend:setup", "firmware:setup", "web:setup" ] }
 
 [tasks."dev"]
-run = { tasks = [ "backend:db", "backend:dev", "web:dev" ] }
+run = { tasks = [ "backend:db", "backend:dev", "firmware:dev", "web:dev" ] }
 
 [tasks."lint"]
-run = { tasks = [ "backend:lint", "web:lint" ] }
+run = { tasks = [ "backend:lint", "firmware:lint", "web:lint" ] }
 
 [tasks."lint:check"]
-run = { tasks = [ "backend:lint:check", "web:lint:check" ] }
+run = { tasks = [ "backend:lint:check", "firmware:lint:check", "web:lint:check" ] }
 
 ## Backend Tasks
 
@@ -39,6 +39,31 @@ run = [ "cargo fmt", "cargo clippy -- --deny warnings" ]
 [tasks."backend:lint:check"]
 dir = "backend"
 run = [ "cargo fmt --check", "cargo clippy -- --deny warnings" ]
+
+## Firmware Tasks
+
+[tasks."firmware:setup"]
+dir = "firmware"
+run = [
+    "cargo install espflash --locked",
+    "cargo fetch --locked",
+]
+
+[tasks."firmware:dev"]
+dir = "firmware"
+run = "cargo run --release --target riscv32imc-unknown-none-elf"
+
+[tasks."firmware:deploy"]
+dir = "firmware"
+run = "LOG_INTERFACE=uart cargo run --release --target riscv32imc-unknown-none-elf"
+
+[tasks."firmware:lint"]
+dir = "firmware"
+run = [ "cargo fmt", "cargo clippy --release -- --deny warnings" ]
+
+[tasks."firmware:lint:check"]
+dir = "firmware"
+run = [ "cargo fmt --check", "cargo clippy --release -- --deny warnings" ]
 
 ## Web Tasks
 
